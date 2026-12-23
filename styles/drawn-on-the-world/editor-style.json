@@ -1,0 +1,15 @@
+{
+  "name": "Drawn on the World",
+  "emoji": "🖍️",
+  "description": "Warm '70s film, slab captions, and paper or chalkboard cutaways.",
+  "vibe": "New tech, old craft. The footage is warm and filmic (sepia grade, grain, vignette). Captions are Alfa Slab One, uppercase, 2-3 words at a time, chalk with an espresso outline, the spoken word in amber. The style's strength is full-frame B-roll cutaways in this palette: paper scenes or chalkboards where pieces pop in and then one change spreads or breaks through them. Field of Millions, Painted Poster and Chalk Breakdown in My effects are the benchmark. Use one or two per video, on the lines that land better as a picture, with hard cuts in and out. Keep overlays on the face rare and small. Snap zooms only on punchlines. No emoji, GIFs, stickers, neon, generic yellow or Inter.",
+  "look": {
+    "format": { "aspect": "9:16", "fps": 30 },
+    "frame": { "fit": "fill", "track": "face", "scale": 1 },
+    "grade": { "brightness": 0.99, "contrast": 1.07, "saturation": 1.05, "warmth": 0.14, "vignette": 0.22, "grain": 0.15 },
+    "captions": { "enabled": true, "mode": "phrase", "maxWords": 3, "maxChars": 16, "lines": 2, "font": "Alfa Slab One", "weight": 400, "size": 76, "uppercase": true, "letterSpacing": 0, "lineHeight": 1.05, "color": "#F3E9D6", "highlight": "#F0A030", "highlightStyle": "color", "stroke": 9, "strokeColor": "#2A1A12", "shadow": 0, "shadowColor": "rgba(0,0,0,0)", "background": null, "y": 0.8, "maxWidth": 0.86, "animation": "pop", "punctuation": false },
+    "cuts": { "silence": { "enabled": true, "minGap": 0.3, "padding": 0.07, "words": true }, "punchZoom": 1.06 },
+    "audio": { "enhance": true, "music": null },
+    "layers": []
+  }
+}

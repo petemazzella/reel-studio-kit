@@ -1,0 +1,32 @@
+{
+  "name": "Stained Glass",
+  "slug": "stained-glass",
+  "summary": "Cut coloured glass in dark lead cames, lit from behind. Cobalt and ruby carry the picture, gold for touches.",
+  "palette": { "lead": "#15110E", "cobalt": "#1F3E9A", "ruby": "#9E1B2C", "gold": "#E8B64C", "parchment": "#F3E6C4" },
+  "fonts": {
+    "caption": { "family": "Cinzel", "file": "fonts/Cinzel-VF.ttf" },
+    "body": { "family": "IM Fell English", "file": "fonts/IMFeENrm28P.ttf" }
+  },
+  "captions": {
+    "font": "caption",
+    "weight": 700,
+    "size_pct_of_height": 4.0,
+    "words_per_group": [1, 3],
+    "fill": "#F3E6C4",
+    "stroke": "#15110E",
+    "stroke_px": 5,
+    "highlight": "#E8B64C",
+    "glow": null,
+    "highlight_glow": "#E8B64C",
+    "pop_scale": 1.1,
+    "y_pct": 0.73,
+    "uppercase": true,
+    "letter_spacing": "0.04em",
+    "box": null
+  },
+  "rules": [
+    "Glass only glows when light is behind it; unlit glass is dark and milky.",
+    "Two hues carry the picture (cobalt, ruby); gold only for touches.",
+    "Lead lines only where colours meet. Pieces assemble along the lead, ending in a weld spark."
+  ]
+}

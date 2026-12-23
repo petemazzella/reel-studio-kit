@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Page used by tools/stills.ts: draws graphics through the editor's real Engine, so the split layout,
+     captions and effects look exactly as they do in the editor. -->
+<style>body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { Engine } from '/js/render/engine.js';
+import { CDN } from '/js/cdn.js';
+const loadImg = (url) => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error(url)); i.src = url; });
+const assets = { url: (s) => s, image: async (u) => { const i = await loadImg(u); return { frames: [{ bitmap: i, start: 0, dur: Infinity }], total: Infinity, width: i.naturalWidth, height: i.naturalHeight }; }, module: (u) => import(u), emojiUrl: () => '' };
+// A stand-in for a person talking to camera, when there's no footage yet.
+function speaker(cut) {
+  const k = document.createElement('canvas'); k.width = 1080; k.height = 1920; const x = k.getContext('2d');
+  if (!cut) { x.fillStyle = '#B9C2C9'; x.fillRect(0, 0, 1080, 1920); x.fillStyle = '#A3AEB7'; x.fillRect(0, 1250, 1080, 670); }
+  const e = (cx, cy, rx, ry, f) => { x.fillStyle = f; x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, 7); x.fill(); };
+  x.fillStyle = '#46566A'; x.beginPath(); x.roundRect(170, 1210, 740, 900, 230); x.fill();
+  x.fillStyle = '#C99B7B'; x.fillRect(455, 1020, 170, 260); e(540, 1215, 118, 70, '#C99B7B');
+  e(540, 760, 236, 260, '#3B2C26'); e(540, 850, 205, 270, '#D9AC8B'); x.fillStyle = '#3B2C26'; x.beginPath(); x.ellipse(540, 690, 222, 130, 0, Math.PI, 0); x.fill();
+  for (const s of [-1, 1]) { e(540 + s * 82, 835, 17, 21, '#2B2320'); x.fillStyle = '#3B2C26'; x.beginPath(); x.roundRect(540 + s * 82 - 42, 778, 84, 14, 7); x.fill(); }
+  x.strokeStyle = '#B98A6B'; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(545, 855); x.lineTo(530, 920); x.lineTo(552, 924); x.stroke();
+  x.strokeStyle = '#8E4B42'; x.lineWidth = 13; x.beginPath(); x.arc(540, 945, 70, 0.5, Math.PI - 0.5); x.stroke();
+  return k;
+}
+// The biggest face in a real frame, from the same detector the editor uses.
+async function findFace(img, w, h) {
+  const { FilesetResolver, FaceDetector } = await import(CDN.mediapipe);
+  const d = await FaceDetector.createFromOptions(await FilesetResolver.forVisionTasks(CDN.mediapipeWasm), { baseOptions: { modelAssetPath: CDN.faceModelFull }, runningMode: 'IMAGE' });
+  const b = d.detect(img).detections.map((x) => x.boundingBox).sort((p, q) => q.width * q.height - p.width * p.height)[0];
+  return b ? [{ t: 0, x: (b.originX + b.width / 2) / w, y: (b.originY + b.height / 2) / h, w: b.width / w, h: b.height / h }] : [];
+}
+window.renderShots = async ({ look, shots, frame, images, props }) => {
+  const main = frame ? await loadImg(frame) : speaker(), w = main.naturalWidth || main.width, h = main.naturalHeight || main.height;
+  const c = document.getElementById('c'), out = [], warnings = [], errors = [];
+  for (const s of shots) {
+    const engine = new Engine(assets), START = 1;
+    const spec = { ...look, cuts: { silence: { enabled: false }, ranges: [], words: [] }, layers: [{ type: 'custom', id: 'g', file: s.file, images, props, start: START, end: START + 12, z: 60 }] };
+    engine.configure({ spec, transcript: { words: [] }, analysis: { faces: frame ? await findFace(main, w, h) : [{ t: 0, x: 0.5, y: 0.45, w: 0.4, h: 0.27 }] }, meta: { duration: 20 } });
+    if (!frame) { // the cut-out model doesn't know a drawing is a person, so hand it the outline
+      const only = speaker(true); engine.getMask = function () { const fr = this.fr; if (!fr?.view) return null; if (!fr.mask) { const k = this.canvas('mask'), g = k.getContext('2d'), v = fr.view; g.clearRect(0, 0, k.width, k.height); g.drawImage(only, v.sx, v.sy, v.sw, v.sh, v.dx, v.dy, v.dw, v.dh); fr.mask = k; } return fr.mask; };
+    }
+    await engine.prepare();
+    c.width = engine.W; c.height = engine.H;
+    engine.draw(c.getContext('2d'), START + s.t, { main, mainW: w, mainH: h, videos: {} });
+    out.push({ name: s.name, data: c.toDataURL('image/jpeg', 0.88) });
+    warnings.push(...engine.warnings); errors.push(...engine.errors.values());
+  }
+  return { out, warnings: warnings.map(String), errors: errors.map(String) };
+};
+window.ready = true;
+</script></body></html>

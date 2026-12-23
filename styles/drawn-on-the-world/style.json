@@ -1,0 +1,45 @@
+{
+  "name": "Drawn on the World",
+  "slug": "drawn-on-the-world",
+  "summary": "New tech, old craft: warm '70s film footage, and full-frame cutaways made like paper posters and chalkboards, with slab type, handwritten notes and typed readouts.",
+  "engines": { "broll": "effects", "overlays": "effects" },
+  "palette": {
+    "chalk": "#F3E9D6",
+    "paper": "#EFE3CB",
+    "espresso": "#2A1A12",
+    "sepia": "#8A6A4A",
+    "rust": "#E2582B",
+    "amber": "#F0A030",
+    "gold": "#F4CF5A"
+  },
+  "fonts": {
+    "caption": { "family": "Alfa Slab One", "file": "fonts/AlfaSlabOne-Regular.ttf" },
+    "note": { "family": "Kalam", "file": "fonts/Kalam-Bold.ttf" },
+    "readout": { "family": "Courier Prime", "file": "fonts/CourierPrime-Bold.ttf" }
+  },
+  "captions": {
+    "font": "caption",
+    "weight": 400,
+    "size_pct_of_height": 4.0,
+    "words_per_group": [1, 3],
+    "fill": "#F3E9D6",
+    "stroke": "#2A1A12",
+    "stroke_px": 7,
+    "highlight": "#F0A030",
+    "glow": null,
+    "pop_scale": 1.1,
+    "y_pct": 0.8,
+    "uppercase": true,
+    "letter_spacing": "0.01em",
+    "box": null
+  },
+  "rules": [
+    "The style lives in full-frame B-roll cutaways. Pitch cutaways first; overlays on the talking head are rare and small.",
+    "A cutaway is a paper scene (paper ground with halftone dots, espresso ink, amber lights) or a chalkboard (espresso ground with chalk dust). Rust marks what is wrong or what matters.",
+    "One big word per scene in Alfa Slab One, a handwritten note in Kalam, typed readouts in Courier Prime. Only the user's words or common knowledge.",
+    "Build by pieces popping in (from the centre outward, or in reading order), then ONE change breaks or spreads through them: rust spreading, a crack, a strike. That turn is the point of the scene.",
+    "Captions stay on top during cutaways, so words and the turn sit above them and away from the right edge; only the paper or board runs full-bleed.",
+    "Cut hard into and out of a cutaway. Painted pieces may move on twos (12 drawings a second).",
+    "The footage itself gets a warm sepia grade, film grain and a soft vignette."
+  ]
+}

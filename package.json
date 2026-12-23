@@ -1,0 +1,44 @@
+{
+  "name": "reel-studio-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "npm run dev",
+    "dev": "concurrently -k -n api,editor -c magenta,yellow \"npm:dev:api\" \"npm:dev:editor\"",
+    "dev:api": "tsx watch --env-file-if-exists=.env server/main.ts",
+    "dev:editor": "REELROOM_NO_OPEN=1 node --env-file-if-exists=.env editor/server.js",
+    "setup": "tsx --env-file-if-exists=.env scripts/setup.ts",
+    "rerun": "tsx --env-file-if-exists=.env scripts/rerun.ts",
+    "add-effect": "tsx --env-file-if-exists=.env scripts/add-effect.ts",
+    "place": "tsx --env-file-if-exists=.env scripts/place.ts",
+    "lessons": "tsx --env-file-if-exists=.env scripts/lessons.ts",
+    "instagram": "tsx --env-file-if-exists=.env scripts/instagram.ts",
+    "icon": "tsx scripts/icon.ts",
+    "stills": "tsx --env-file-if-exists=.env tools/stills.ts",
+    "build:screenprint": "node styles/screenprint/build.mjs",
+    "reanimate:compare": "tsx scripts/reanimate-compare.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.700.0",
+    "@aws-sdk/s3-request-presigner": "^3.700.0",
+    "@hono/node-server": "^1.13.7",
+    "chokidar": "^4.0.3",
+    "hono": "^4.6.14",
+    "playwright-core": "^1.49.1",
+    "ulid": "^2.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.0",
+    "lucide-static": "^1.92.0",
+    "simple-icons": "^16.41.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

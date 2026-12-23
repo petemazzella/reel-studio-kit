@@ -1,0 +1,50 @@
+{
+  "name": "Woodcut",
+  "slug": "woodcut",
+  "summary": "Relief print: black ink on laid paper, one burnt-copper plate, pictures appear by being carved.",
+  "palette": {
+    "ink": "#1A1612",
+    "paper": "#EFE6D2",
+    "paper_dark": "#D9CBB0",
+    "plate": "#B4572A"
+  },
+  "fonts": {
+    "caption": {
+      "family": "IM Fell English",
+      "file": "fonts/IMFeENrm28P.ttf"
+    },
+    "title": {
+      "family": "IM Fell English SC",
+      "file": "fonts/IMFeENsc28P.ttf"
+    },
+    "italic": {
+      "family": "IM Fell English Italic",
+      "file": "fonts/IMFeENit28P.ttf"
+    }
+  },
+  "captions": {
+    "font": "caption",
+    "weight": 400,
+    "size_pct_of_height": 4.4,
+    "words_per_group": [
+      1,
+      3
+    ],
+    "fill": "#F3EBDD",
+    "stroke": "#1A1612",
+    "stroke_px": 3,
+    "highlight": "#E07A45",
+    "glow": null,
+    "pop_scale": 1.08,
+    "y_pct": 0.745,
+    "uppercase": false,
+    "letter_spacing": "0.01em",
+    "box": null
+  },
+  "rules": [
+    "Light is carved: bright areas are wide cuts, dark areas untouched wood.",
+    "Nothing fades in. Things appear by being carved, coarse cuts first.",
+    "At most one colour plate (burnt copper), only for the thing that matters.",
+    "Cuts are hard cuts (a new impression) or the paper peel. Never a dissolve."
+  ]
+}

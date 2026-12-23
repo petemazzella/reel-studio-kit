@@ -1,0 +1,9 @@
+{
+  "name": "studio-editor",
+  "version": "0.3.0",
+  "description": "The studio's editor UI, forked from Reel Room (MIT).",
+  "type": "module",
+  "private": true,
+  "main": "server.js",
+  "license": "MIT"
+}

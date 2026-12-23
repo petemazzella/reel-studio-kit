@@ -1,0 +1,56 @@
+{
+  "whisper_model": "mlx-community/whisper-large-v3-turbo",
+  "silence": {
+    "noise_db": -35,
+    "min_s": 0.45
+  },
+  "cut": {
+    "pad_ms": 80,
+    "merge_gap_ms": 120,
+    "repeat_window_s": 2
+  },
+  "fillers": [
+    "um",
+    "uh",
+    "ah",
+    "erm",
+    "uhm",
+    "hmm",
+    "mm",
+    "you know",
+    "i mean"
+  ],
+  "long_form_min_s": 180,
+  "loudness_lufs": -14,
+  "render": {
+    "fps": 30,
+    "crf": 18,
+    "audio_kbps": 192
+  },
+  "captions": {
+    "pause_break_ms": 250,
+    "pop_ms": 80
+  },
+  "qc": {
+    "duration_tolerance_s": 0.2,
+    "lufs_tolerance": 1,
+    "true_peak_max": -1,
+    "black_max_s": 0.5,
+    "freeze_max_s": 1,
+    "caption_drift_ms": 80
+  },
+  "pitches": {
+    "max_per_job": 3
+  },
+  "placements": {
+    "max_per_minute": 2
+  },
+  "broll": {
+    "max_per_job": 2,
+    "max_cost_usd_per_clip": 1
+  },
+  "claude": {
+    "concurrency": 1,
+    "timeout_s": 900
+  }
+}

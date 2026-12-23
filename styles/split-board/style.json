@@ -1,0 +1,55 @@
+{
+  "name": "Split board",
+  "slug": "split-board",
+  "summary": "Ben Broch-style split board: graph paper, a graphic in the top panel, the face in a rounded card below, black mono caption pills. Full face between graphics and for the ending.",
+  "engines": {
+    "overlays": "effects"
+  },
+  "palette": {
+    "paper": "#F3F3F0",
+    "ink": "#141414",
+    "accent": "#D8613F",
+    "good": "#1F9D45"
+  },
+  "fonts": {
+    "caption": {
+      "family": "JetBrains Mono",
+      "file": null
+    },
+    "display": {
+      "family": "Inter",
+      "file": null
+    }
+  },
+  "captions": {
+    "font": "caption",
+    "weight": 700,
+    "size_pct_of_height": 2.3,
+    "words_per_group": [
+      1,
+      3
+    ],
+    "fill": "#FFFFFF",
+    "stroke": "#141414",
+    "stroke_px": 0,
+    "highlight": "#FFFFFF",
+    "glow": null,
+    "pop_scale": 1,
+    "y_pct": 0.7,
+    "uppercase": true,
+    "letter_spacing": "0.02em",
+    "box": null
+  },
+  "rules": [
+    "Graphics are the Split board templates in My effects; read styles/split-board/rules.md. Real logos (npm run icon) and real screenshots only, never a letter or icon in a coloured box.",
+    "A top-panel graphic splits the frame by itself (its effect has meta.layout = 'split'). Short gaps stay split, longer gaps go full face.",
+    "Open with a Hook pill (2-3 s). End full face with the Comment CTA when the user asks for a comment.",
+    "Lists of 8+ items go full page (Chip wall). Text reads at phone size: ~32px+ on a 1080 frame.",
+    "One idea per graphic; the face stays the brightest thing in its card."
+  ],
+  "placement": {
+    "category": "Split board",
+    "hook": "hook-pill.js",
+    "max_per_minute": 9
+  }
+}
